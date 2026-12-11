@@ -67,6 +67,13 @@ Postloom 不是从空白设计出来的演示项目。它源自一套每天在�
 - **数据在自己手里**。密钥加密存库，素材放私有桶，没有任何数据经过我们。
 - **有回归保护**。仓库带 40 多个离线回归脚本，覆盖权限、租户隔离、排版、发布状态、时区等；每次提交在 CI 里构建、类型检查并在空库上应用迁移。
 
+## 成品样例
+
+<p align="center"><img src="docs/assets/samples.png" alt="Postloom 渲染的图片样例（日文、英文、简体中文、繁体中文）"></p>
+
+这四张图由 Postloom 自己的渲染管线用内置版式实际输出（背景是示例用的抽象渐变）。
+文字全部由程序排版，换语言也不会出现断行错乱或字距问题。内置 16 种版式风格。
+
 ## 界面
 
 <table>
@@ -90,6 +97,22 @@ Postloom 不是从空白设计出来的演示项目。它源自一套每天在�
 技术栈：Next.js 15、Supabase（PostgreSQL + 认证）、S3 兼容对象存储、Satori + sharp + ffmpeg 渲染、OpenAI 兼容网关、Postiz。
 
 ## 快速开始
+
+### 用 Docker 试用（最简单）
+
+只要有 Docker，就能把数据库、对象存储和应用一起跑起来，不需要 Supabase 或 Postiz 账号。
+
+```sh
+git clone https://github.com/furuwa-dev/postloom.git && cd postloom
+sh scripts/quickstart.sh
+```
+
+第一次要构建镜像，需要几分钟。启动后打开 `http://localhost:3000`，用 `.env.quickstart` 里的
+`ADMIN_EMAIL` / `ADMIN_PASSWORD` 登录。停止用 `sh scripts/quickstart.sh down`（数据会保留）。
+这套配置用于本机试用。发布和数据需要接 Postiz，生成文案和图片需要 AI 密钥，都在登录后的**系统配置**里添加。
+浏览器请用 Chrome、Edge 或 Firefox（Safari 在非 HTTPS 下不保存登录状态）。
+
+### 用 Supabase 部署
 
 需要 Node.js 22、ffmpeg、Poppler、一个 Supabase 项目和一个 S3 兼容存储桶。
 

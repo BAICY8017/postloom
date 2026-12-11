@@ -72,6 +72,13 @@ YouTube. Sizes, image counts, caption and hashtag limits are editable in the UI,
 - **Your data stays yours.** Keys are stored encrypted, media sits in a private bucket, and nothing passes through us.
 - **Guarded by regressions.** The repository carries 40+ offline regression scripts covering permissions, tenant isolation, typesetting, publish states and time zones; CI builds, type-checks and applies the migrations to an empty database on every push.
 
+## Sample output
+
+<p align="center"><img src="docs/assets/samples.png" alt="Images rendered by Postloom in Japanese, English, Simplified and Traditional Chinese"></p>
+
+These four images were rendered by Postloom's own pipeline with built-in layouts (the backgrounds are abstract placeholder gradients).
+All text is typeset by code, so line breaking and spacing hold up in every language. Sixteen layout styles are built in.
+
 ## Screens
 
 <table>
@@ -96,6 +103,22 @@ Stack: Next.js 15, Supabase (PostgreSQL + auth), S3-compatible object storage, S
 rendering, an OpenAI-compatible gateway, Postiz.
 
 ## Quick start
+
+### Try it with Docker (easiest)
+
+With Docker alone you get the database, object storage and the app running together. No Supabase or Postiz account needed.
+
+```sh
+git clone https://github.com/furuwa-dev/postloom.git && cd postloom
+sh scripts/quickstart.sh
+```
+
+The first run builds the image and takes a few minutes. Then open `http://localhost:3000` and sign in with `ADMIN_EMAIL` /
+`ADMIN_PASSWORD` from `.env.quickstart`. Stop with `sh scripts/quickstart.sh down` (data is kept).
+This setup is meant for trying Postloom locally. Add Postiz for publishing and analytics, and an AI key for generating text and
+images, under **System settings** after signing in. Use Chrome, Edge or Firefox (Safari drops the session cookie without HTTPS).
+
+### Run on Supabase
 
 Requirements: Node.js 22, ffmpeg, Poppler, a Supabase project, an S3-compatible bucket.
 
