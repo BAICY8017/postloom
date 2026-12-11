@@ -1,0 +1,50 @@
+# 独立 PostgreSQL，不映射宿主端口；应用只通过内部网络访问。
+services:
+  database:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+    container_name: workbench-database
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      POSTGRES_DB: workbench
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:?必须在服务器私密环境配置数据库密码}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=30, -c, work_mem=4MB]
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d workbench']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    networks: [database]
+
+  database-rest:
+    image: postgrest/postgrest:v14.18@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf
+    container_name: workbench-database-rest
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: ${LOCAL_REST_DATABASE_URL:?必须配置内部接口连接}
+      PGRST_JWT_SECRET: ${LOCAL_REST_JWT_SECRET:?必须配置内部接口签名密钥}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_POOL: 5
+      PGRST_LOG_LEVEL: error
+    networks: [database]
+
+volumes:
+  database-data:
+    name: workbench-database-data
+
+networks:
+  database:
+    name: workbench-database
+    internal: true

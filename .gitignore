@@ -1,0 +1,43 @@
+# 环境变量与密钥 —— 绝不入库
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+!.env.example
+
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Supabase 本地
+supabase/.branches/
+supabase/.temp/
+
+# 渲染临时产物
+tmp/
+.cache/
+
+# 日志
+*.log
+npm-debug.log*
+logs/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 本机 PostgreSQL 备份（scripts/backup-local-postgres.sh 的默认输出目录）
+backups/

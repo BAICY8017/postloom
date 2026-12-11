@@ -1,0 +1,50 @@
+.settings-simple { width: min(100%, 680px); }
+.setup-step-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.setup-step-heading h2, .setup-card h2 { margin: 0; font-size: 17px; }
+.setup-step-heading progress { width: 92px; height: 6px; accent-color: var(--accent); }
+.setup-actions button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.setup-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  margin-bottom: 16px;
+  padding: 16px 18px;
+}
+.setup-card p { margin: 9px 0 13px; line-height: 1.65; }
+.setup-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.setup-footer { justify-content: flex-end; margin-top: 16px; }
+.setup-field {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  padding: 11px 16px;
+}
+.setup-text-button {
+  background: transparent;
+  color: var(--accent);
+  border: 0;
+  font: inherit;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.setup-text-button:disabled { opacity: .55; cursor: default; }
+.setup-more, .setup-section > summary, .setup-section-note { padding: 10px 16px; }
+.setup-section > summary, .setup-more > summary, .supabase-form summary { cursor: pointer; }
+.setup-section-basic > summary { display: none; }
+.setup-checklist { list-style: none; padding: 0; margin: 8px 0 0; }
+.setup-checklist li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.setup-checklist li:last-child { border: 0; }
+.setup-checklist span { color: var(--mute); align-self: center; }
+.supabase-form { margin: 10px 0; }
+.supabase-form .input { margin-bottom: 12px; }
+.supabase-form details { margin-top: 12px; color: var(--mute); }
+.database-setup { max-width: 620px; margin: 30px auto; padding: 0 16px; }
+@media (max-width: 600px) {
+  .setup-field { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}

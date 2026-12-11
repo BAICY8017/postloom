@@ -1,0 +1,43 @@
+# Dependabot 在有安全公告或新版本时主动开 PR；它只提 PR，不会自动合并。
+# Next.js 这类直接暴露在公网的框架必须保持在安全补丁线上，靠人记不住，所以交给它盯。
+version: 2
+updates:
+  # ---------- 应用依赖 ----------
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # 补丁号升级合并成一个 PR，免得每周一堆碎 PR 没人看
+      patch-updates:
+        update-types: [patch]
+      # react 与 react-dom 的版本必须完全一致，分开升会装不上
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+    ignore:
+      # 类型包要跟运行时的 Node 主版本一致；运行时升级时再一起改
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # TypeScript 跨主版本需要专门迁移，不靠自动请求
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    labels: [dependencies]
+
+  # ---------- 容器基础镜像（node:22-alpine 等）----------
+  - package-ecosystem: docker
+    directory: /apps/web
+    schedule:
+      interval: weekly
+    ignore:
+      # 镜像的 Node 主版本跟 README 要求的版本一起人工升级，只升长期支持版
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
+    labels: [dependencies]
+
+  # ---------- CI 用的 Action 版本 ----------
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dependencies]
