@@ -1,0 +1,37 @@
+.shell-mobile-menu { display: none; }
+.shell-link-pending { margin-left: auto; font-weight: 700; }
+.shell-sidebar a:focus-visible, .shell-mobile-menu a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.shell-loading { max-width: 960px; padding: 16px 0; }
+.shell-loading p { color: var(--mute); margin-bottom: 24px; }
+.shell-loading-line { height: 14px; border-radius: 6px; background: var(--line); margin-bottom: 16px; width: 60%; }
+.shell-loading-panel { height: 180px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.shell-current-page small { color:var(--mute);font-weight:400;font-size:12px }
+.editor-opening { max-width:900px;padding:24px 0 }.editor-opening h1{font-size:21px;margin-top:30px}.editor-opening p{font-size:13px;line-height:1.8}.editor-opening .shell-loading-panel{margin-top:24px}
+.shell-sidebar a { transition:background-color .12s,color .12s }.shell-sidebar a:hover:not([aria-current=page]) { background:var(--panel-2) }
+@media(prefers-reduced-motion:reduce){.shell-sidebar a{transition:none}}
+@media (max-width: 760px) {
+  .shell-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .shell-sidebar { display: none; }
+  .shell-body { padding: 16px 12px !important; }
+  .shell-top { padding: 0 12px !important; gap: 8px !important; flex-wrap: wrap; height: auto !important; min-height: 54px; }
+  .shell-mobile-menu { display: block; margin: 0; border: 0; border-radius: 0; background: var(--sidebar); color: var(--sidebar-ink); }
+  .shell-mobile-menu summary { padding: 14px 16px; cursor: pointer; font-weight: 600; }
+  .shell-mobile-menu nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 0 8px 12px; }
+  .shell-mobile-menu a { display: flex; align-items: center; gap: 8px; padding: 12px 8px; color: inherit; border-radius: 6px; font-size: 13px; }
+  .shell-mobile-menu a[aria-current="page"] { background: var(--accent); color: white; }
+}
+/* 工作入口按操作顺序分组，素材库常驻，配置仍按角色收起。 */
+.shell-layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.shell-sidebar{background:var(--sidebar);color:var(--sidebar-ink);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:24px}.shell-brand{display:flex;align-items:center;gap:10px;padding:23px 20px;color:var(--ink);font-weight:650;font-size:14px;border-bottom:1px solid var(--line)}.shell-brand small{display:block;color:var(--sidebar-mute);font-size:10px;font-weight:400;margin-top:5px;letter-spacing:1px}.shell-logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;color:#fff}.shell-find{position:relative;margin:18px 14px}.shell-find input{width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:inherit;font-size:11px;padding:10px 28px 10px 10px}.shell-find input::placeholder{color:var(--sidebar-mute)}.shell-find button{position:absolute;right:8px;top:8px;border:0;background:none;color:inherit;cursor:pointer}.shell-nav-group{margin:16px 10px 0}.shell-nav-group h2{font-size:10px;color:var(--sidebar-mute);font-weight:500;letter-spacing:1px;margin:0 12px 6px}.shell-sidebar nav a,.shell-mobile-menu nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:2px 0;border-radius:8px;font-size:13px;color:inherit}.shell-sidebar nav a[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}.shell-nav-icon{width:17px;text-align:center;font-size:14px;opacity:.8}.shell-fold{display:flex;align-items:center;justify-content:space-between;background:none;border:0;color:var(--sidebar-mute);width:calc(100% - 32px);margin:22px 16px 6px;padding:8px 6px;font-size:11px;cursor:pointer}.shell-setup{margin:0 10px}.shell-nav-empty{font-size:12px;color:var(--sidebar-mute);padding:16px;line-height:1.8}.shell-main{min-width:0;display:flex;flex-direction:column}.shell-top{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--panel)}.shell-breadcrumb{display:flex;align-items:center;gap:10px;font-size:12px;min-width:0}.shell-breadcrumb>a{color:var(--mute)}.shell-breadcrumb>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shell-account{display:flex;align-items:center;gap:12px;flex-shrink:0;font-size:12px}.shell-account>a{color:var(--mute)}.shell-body{padding:24px 28px;flex:1;min-width:0}.shell-page-content{max-width:1480px;margin:auto}.shell-skip{position:fixed;top:-100px;left:250px;padding:12px;background:var(--panel);color:var(--ink);z-index:100;border:2px solid var(--accent)}.shell-skip:focus{top:8px}
+@media(max-width:1100px){.shell-layout{grid-template-columns:210px minmax(0,1fr)}.shell-body{padding:20px}.shell-top{padding:0 20px}}
+@media(max-width:760px){.shell-layout{grid-template-columns:minmax(0,1fr)}.shell-account{gap:6px;font-size:11px}.shell-account>.tag{display:none}.shell-breadcrumb{font-size:11px}.shell-find{margin:12px}.shell-mobile-menu{padding-bottom:8px}.shell-mobile-menu nav{display:block;padding:0}.shell-mobile-menu .shell-nav-group{margin:8px 12px}.shell-mobile-menu .shell-setup{margin:0 12px}.shell-mobile-menu nav a{padding:9px 12px}.shell-mobile-menu .shell-fold{margin-top:12px}.shell-skip{left:12px}}
+
+/* 手机以页面内容为主，展开导航后仍可触控，长标题不挤出视口。 */
+@media(max-width:760px){
+ .shell-layout{min-height:100dvh}.shell-top{position:static}.shell-mobile-menu{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 2px 8px #16202b08}
+ .shell-mobile-menu>summary{min-height:48px;display:flex;align-items:center;padding:12px 16px;list-style:none}.shell-mobile-menu>summary::-webkit-details-marker{display:none}
+ .shell-mobile-menu[open]{max-height:85dvh;overflow-y:auto}.shell-mobile-menu nav a,.shell-mobile-menu .shell-fold{min-height:44px}
+ .shell-mobile-menu .shell-find input{min-height:44px;font-size:16px}.shell-breadcrumb{flex:1;min-width:0}.shell-account>a{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .shell-body{padding-bottom:max(24px,env(safe-area-inset-bottom))!important}.shell-page-content{width:100%;min-width:0}
+}

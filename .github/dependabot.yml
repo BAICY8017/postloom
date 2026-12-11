@@ -1,0 +1,29 @@
+# Dependabot 在有安全公告或新版本时主动开 PR；它只提 PR，不会自动合并。
+# Next.js 这类直接暴露在公网的框架必须保持在安全补丁线上，靠人记不住，所以交给它盯。
+version: 2
+updates:
+  # ---------- 应用依赖 ----------
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # 补丁号升级合并成一个 PR，免得每周一堆碎 PR 没人看
+      patch-updates:
+        update-types: [patch]
+    labels: [dependencies]
+
+  # ---------- 容器基础镜像（node:22-alpine 等）----------
+  - package-ecosystem: docker
+    directory: /apps/web
+    schedule:
+      interval: weekly
+    labels: [dependencies]
+
+  # ---------- CI 用的 Action 版本 ----------
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dependencies]
