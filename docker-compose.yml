@@ -1,0 +1,139 @@
+# Postloom クイックスタート：データベース、REST、オブジェクトストレージ、アプリを 1 台で起動する。
+# 直接 `docker compose up` せず、秘密情報を生成する scripts/quickstart.sh から起動すること。
+# 手元での試用と小規模な検証向け。公開運用では HTTPS のリバースプロキシを前段に置く。
+name: postloom
+
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postloom
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?scripts/quickstart.sh から起動してください}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d postloom']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # 一度だけ動く初期化：マイグレーション、ロール、最初の管理者、ストレージ設定。再実行しても既存データは上書きしない。
+  init:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM postgres:16-alpine
+        RUN apk add --no-cache nodejs
+        ENTRYPOINT []
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      PGHOST: database
+      PGUSER: postgres
+      PGDATABASE: postloom
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      REST_DB_PASSWORD: ${REST_DB_PASSWORD}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      REST_JWT_SECRET: ${REST_JWT_SECRET}
+      CREDENTIAL_ENCRYPTION_KEY: ${CREDENTIAL_ENCRYPTION_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      WORKSPACE_NAME: ${WORKSPACE_NAME:-My workspace}
+      STORAGE_ENDPOINT: http://storage.localhost:${STORAGE_PORT:-9000}
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY}
+    volumes:
+      - ./supabase/migrations:/repo/supabase/migrations:ro
+      - ./scripts:/repo/scripts:ro
+      - runtime:/run/postloom
+    command: [node, /repo/scripts/quickstart-init.mjs]
+
+  rest:
+    image: postgrest/postgrest:v14.18
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      PGRST_DB_URI: postgres://workbench_rest:${REST_DB_PASSWORD}@database:5432/postloom
+      PGRST_JWT_SECRET: ${REST_JWT_SECRET}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_POOL: 5
+      PGRST_LOG_LEVEL: error
+
+  # ブラウザーとアプリの両方から同じ名前で届く必要がある（署名付き URL はホスト名ごと署名される）。
+  # *.localhost はブラウザーが自動的にループバックへ解決し、コンテナ内ではネットワークエイリアスで解決する。
+  storage:
+    image: versity/versitygw:v1.12.0
+    restart: unless-stopped
+    environment:
+      VGW_BACKEND: posix
+      VGW_BACKEND_ARG: /data
+      VGW_PORT: ':${STORAGE_PORT:-9000}'
+      VGW_REGION: us-east-1
+      # ブラウザーから署名付き URL へ直接アップロードするため
+      VGW_CORS_ALLOW_ORIGIN: '*'
+      ROOT_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY}
+      ROOT_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY}
+    ports:
+      - '127.0.0.1:${STORAGE_PORT:-9000}:${STORAGE_PORT:-9000}'
+    volumes:
+      - storage:/data
+    networks:
+      default:
+        aliases: [storage.localhost]
+
+  # バケットを作り、完成画像用のバケットだけ匿名で読めるようにする。
+  storage-init:
+    image: amazon/aws-cli:2.22.35
+    depends_on: [storage]
+    environment:
+      AWS_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://storage.localhost:${STORAGE_PORT:-9000}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        until aws s3api list-buckets >/dev/null 2>&1; do sleep 1; done
+        for bucket in assets-private assets-public; do
+          aws s3api head-bucket --bucket "$$bucket" >/dev/null 2>&1 || aws s3api create-bucket --bucket "$$bucket" >/dev/null
+        done
+        aws s3api put-bucket-policy --bucket assets-public --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::assets-public/*"}]}'
+        echo "storage ready"
+
+  app:
+    build:
+      context: apps/web
+      args:
+        NEXT_PUBLIC_LOCAL_AUTH: 'true'
+    restart: unless-stopped
+    depends_on:
+      rest:
+        condition: service_started
+      storage-init:
+        condition: service_completed_successfully
+    environment:
+      LOCAL_DATABASE_URL: postgres://workbench_auth:${AUTH_DB_PASSWORD}@database:5432/postloom
+      LOCAL_DATABASE_REST_URL: http://rest:3000
+      DEFAULT_TENANT_SLUG: workspace
+      NEXT_PUBLIC_LOCAL_AUTH: 'true'
+      APP_BASE_URL: http://localhost:${APP_PORT:-3000}
+      CREDENTIAL_ENCRYPTION_KEY: ${CREDENTIAL_ENCRYPTION_KEY}
+    volumes:
+      - runtime:/run/postloom:ro
+    # ワークスペース ID と REST 用トークンは初期化で決まるため、起動時に共有ボリュームから読み込む。
+    command: [sh, -c, 'set -a && . /run/postloom/runtime.env && set +a && exec node server.js']
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+
+volumes:
+  database:
+  storage:
+  runtime:

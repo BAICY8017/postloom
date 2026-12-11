@@ -2,7 +2,9 @@
 
 ## 1. データベースと管理者を用意する
 
-**Supabase** が推奨のインストール方法です。独立したプロジェクトを新規作成し、`supabase/migrations/` をファイル名順に空のデータベースへ適用します（Supabase CLI の `supabase db push`、または `psql "$DIRECT_URL" -f` で 1 つずつ実行）。マイグレーション後、Supabase Authentication で管理者を作成してユーザーの UUID をコピーします。対応するアプリケーションユーザーはデータベースのトリガーが作成します。
+**まず試すだけなら Docker のクイックスタート** が最も簡単です。リポジトリのルートで `sh scripts/quickstart.sh` を実行すると、PostgreSQL、PostgREST、S3 互換ストレージ（versitygw）、アプリが起動し、マイグレーション、最初の管理者、ストレージ設定まで自動で行われます。秘密情報は初回に生成され、非公開の `.env.quickstart` に保存されます（管理者のメールアドレスとパスワードもこのファイルにあります）。停止は `sh scripts/quickstart.sh down`、データを消してやり直す場合は `docker compose --env-file .env.quickstart down -v` です。ポートは `APP_PORT`（既定 3000）と `STORAGE_PORT`（既定 9000）で、どちらも 127.0.0.1 にだけ公開されます。試用向けの構成のため、公開運用する場合は HTTPS のリバースプロキシを前段に置き、`docker-compose.yml` の `APP_BASE_URL` とストレージのアドレスを実際のドメインに合わせてください。Windows では WSL か Git Bash から実行します。
+
+**Supabase** が本番運用で推奨のインストール方法です。独立したプロジェクトを新規作成し、`supabase/migrations/` をファイル名順に空のデータベースへ適用します（Supabase CLI の `supabase db push`、または `psql "$DIRECT_URL" -f` で 1 つずつ実行）。マイグレーション後、Supabase Authentication で管理者を作成してユーザーの UUID をコピーします。対応するアプリケーションユーザーはデータベースのトリガーが作成します。
 
 **ローカルの PostgreSQL（実験的）** では、`config/local-postgres.compose.yml` の PostgreSQL と PostgREST を使い、アプリ内蔵のアカウントでログインします。完全に空のデータベースの場合は、互換性のある `auth` スキーマ、サービスロール（`scripts/local-database-roles.sql` を参照）、ローカルの認証情報も自分で用意する必要があります。現時点ではワンステップのインストール手段がないため、初めて使う方にはおすすめしません。アプリ側では `LOCAL_DATABASE_URL`、`LOCAL_DATABASE_REST_URL`、`LOCAL_DATABASE_REST_TOKEN`、`LOCAL_TENANT_ID` と、ビルド時の `NEXT_PUBLIC_LOCAL_AUTH=true` が必要です。関連スクリプトそれぞれの役割は、後述の「ローカルの PostgreSQL 用スクリプト」を参照してください。
 

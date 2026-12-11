@@ -1,0 +1,61 @@
+name: Quickstart
+
+# docker compose によるワンコマンド起動が実際に動くことを確かめる。
+# イメージのビルドに数分かかるため、関係するファイルが変わったときだけ実行する。
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - docker-compose.yml
+      - apps/web/Dockerfile
+      - apps/web/package-lock.json
+      - scripts/quickstart*
+      - scripts/local-database-roles.sql
+      - scripts/ci-supabase-stub.sql
+      - scripts/bootstrap-workspace.sql
+      - supabase/migrations/**
+      - .github/workflows/quickstart.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+concurrency:
+  group: quickstart-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose:
+    name: Quickstart · 起動・サインイン・アップロード
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: 起動
+        run: sh scripts/quickstart.sh
+      - name: サインインして素材をアップロード
+        run: |
+          set -eu
+          . ./.env.quickstart
+          base=http://localhost:3000
+          # 未サインインならサインイン画面へ（初期設定画面へ飛ばされないこと）
+          curl -fsS -o /dev/null -w '%{url_effective}\n' -L "$base/" | grep -q '/login'
+          curl -fsS -D headers.txt -o /dev/null -H "Origin: $base" -H 'Content-Type: application/json' \
+            -d "{\"email\":\"$ADMIN_EMAIL\",\"password\":\"$ADMIN_PASSWORD\"}" "$base/api/local-auth/login"
+          cookie=$(sed -n 's/^[Ss]et-[Cc]ookie: \(workbench_session=[^;]*\).*/\1/p' headers.txt)
+          test -n "$cookie"
+          curl -fsS -H "Cookie: $cookie" "$base/api/local-auth/session" | grep -q "$ADMIN_EMAIL"
+          # ダッシュボードが描画できること（データベースと REST がつながっている）
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Cookie: $cookie" "$base/")" = 200
+          # 署名付き URL を取得し、同梱ストレージへ実際にアップロードできること
+          url=$(curl -fsS -H "Cookie: $cookie" -H "Origin: $base" -H 'Content-Type: application/json' \
+            -d '{"files":[{"name":"smoke.png","type":"image/png","size":68}]}' "$base/api/materials/upload-url" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).files[0].uploadUrl))')
+          printf 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' | base64 -d > smoke.png
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H 'Content-Type: image/png' --data-binary @smoke.png "$url")" = 200
+          echo "quickstart smoke test passed"
+      - name: 失敗時のログ
+        if: failure()
+        run: docker compose --env-file .env.quickstart logs --no-color --tail 80 init rest storage-init app

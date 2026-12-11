@@ -72,6 +72,13 @@ YouTube. Sizes, image counts, caption and hashtag limits are editable in the UI,
 - **Your data stays yours.** Keys are stored encrypted, media sits in a private bucket, and nothing passes through us.
 - **Guarded by regressions.** The repository carries 40+ offline regression scripts covering permissions, tenant isolation, typesetting, publish states and time zones; CI builds, type-checks and applies the migrations to an empty database on every push.
 
+## Sample output
+
+<p align="center"><img src="docs/assets/samples.jpg" alt="Images rendered by Postloom in Japanese, English, Simplified and Traditional Chinese"></p>
+
+These four images were rendered by Postloom's own pipeline with built-in layouts (background photos from Unsplash, see [credits](docs/assets/CREDITS.md)).
+All text is typeset by code, so line breaking and spacing hold up in every language. Sixteen layout styles are built in.
+
 ## Screens
 
 <table>
@@ -97,6 +104,22 @@ rendering, an OpenAI-compatible gateway, Postiz.
 
 ## Quick start
 
+### Try it with Docker (easiest)
+
+With Docker alone you get the database, object storage and the app running together. No Supabase or Postiz account needed.
+
+```sh
+git clone https://github.com/furuwa-dev/postloom.git && cd postloom
+sh scripts/quickstart.sh
+```
+
+The first run builds the image and takes a few minutes. Then open `http://localhost:3000` and sign in with `ADMIN_EMAIL` /
+`ADMIN_PASSWORD` from `.env.quickstart`. Stop with `sh scripts/quickstart.sh down` (data is kept).
+This setup is meant for trying Postloom locally. Add Postiz for publishing and analytics, and an AI key for generating text and
+images, under **System settings** after signing in. Use Chrome, Edge or Firefox (Safari drops the session cookie without HTTPS).
+
+### Run on Supabase
+
 Requirements: Node.js 22, ffmpeg, Poppler, a Supabase project, an S3-compatible bucket.
 
 ```sh
@@ -121,7 +144,7 @@ See [Releases](https://github.com/furuwa-dev/postloom/releases) for the current 
 release has only just been generalised from the internal system, so please note:
 
 - The public release has not yet had a recorded end-to-end run against a fresh hosted Supabase project and a Postiz test account. The schema is verified by applying it to an empty PostgreSQL 16.
-- Local PostgreSQL mode (PostgREST + built-in accounts, `config/local-postgres.compose.yml`) is experimental and has no one-command install.
+- The Docker quick start (PostgreSQL + PostgREST + built-in accounts) is checked in CI up to start, sign-in and upload. It is meant for trying things out and has no production track record yet.
 - English and Japanese interface text is machine-translated with one review pass; Traditional Chinese is tool-converted. Source strings are Simplified Chinese; see [docs/I18N.md](docs/I18N.md) to improve a translation.
 - Documentation is written in Japanese; code comments are in Chinese.
 
