@@ -23,7 +23,7 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -68,7 +68,7 @@ jobs:
       PGPASSWORD: postgres
       PGDATABASE: postgres
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: 模拟 Supabase 预置对象后应用迁移并创建工作区
         run: |
           psql -X -q -v ON_ERROR_STOP=1 -f scripts/ci-supabase-stub.sql
