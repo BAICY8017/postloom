@@ -69,9 +69,9 @@ Postloom 不是从空白设计出来的演示项目。它源自一套每天在�
 
 ## 成品样例
 
-<p align="center"><img src="docs/assets/samples.png" alt="Postloom 渲染的图片样例（日文、英文、简体中文、繁体中文）"></p>
+<p align="center"><img src="docs/assets/samples.jpg" alt="Postloom 渲染的图片样例（日文、英文、简体中文、繁体中文）"></p>
 
-这四张图由 Postloom 自己的渲染管线用内置版式实际输出（背景是示例用的抽象渐变）。
+这四张图由 Postloom 自己的渲染管线用内置版式实际输出（背景照片来自 Unsplash，见[署名](docs/assets/CREDITS.md)）。
 文字全部由程序排版，换语言也不会出现断行错乱或字距问题。内置 16 种版式风格。
 
 ## 界面
@@ -137,7 +137,7 @@ npm run dev
 当前版本见 [Releases](https://github.com/furuwa-dev/postloom/releases)。公开版刚从内部系统通用化出来，以下几点请知悉：
 
 - 公开版还没有在全新的云端 Supabase 项目和 Postiz 测试账号上做过完整的端到端验收。数据库结构已在空的 PostgreSQL 16 上验证可以应用。
-- 本机 PostgreSQL 模式（PostgREST + 内置账号，`config/local-postgres.compose.yml`）是实验性的，没有一键安装。
+- Docker 一键启动（PostgreSQL + PostgREST + 内置账号）在 CI 里验证到启动、登录和上传为止。它用于试用，还没有生产环境的使用记录。
 - 英文、日文界面为机器翻译并经过一轮校对，繁体中文由工具转换。源文案是简体中文，改进译文见 [docs/I18N.md](docs/I18N.md)。
 - 文档以日文撰写，代码注释是中文。
 

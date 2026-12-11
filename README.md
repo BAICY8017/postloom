@@ -71,9 +71,9 @@ Postloom は、白紙から設計したデモではありません。本番環�
 
 ## 出力サンプル
 
-<p align="center"><img src="docs/assets/samples.png" alt="Postloom が描画した画像のサンプル（日本語・英語・簡体字・繁体字）"></p>
+<p align="center"><img src="docs/assets/samples.jpg" alt="Postloom が描画した画像のサンプル（日本語・英語・簡体字・繁体字）"></p>
 
-上の 4 枚は、同梱のレイアウトで Postloom の描画パイプラインが実際に出力したものです（背景はサンプル用の抽象グラデーション）。
+上の 4 枚は、同梱のレイアウトで Postloom の描画パイプラインが実際に出力したものです（背景写真は Unsplash、[クレジット](docs/assets/CREDITS.md)）。
 文字はすべてプログラムが組版しているため、言語が変わっても禁則処理や字間が崩れません。レイアウトは 16 種類を内蔵しています。
 
 ## 画面
@@ -139,7 +139,7 @@ npm run dev
 最新バージョンは [Releases](https://github.com/furuwa-dev/postloom/releases) を参照してください。公開版は社内システムから汎用化したばかりのため、以下の点にご注意ください。
 
 - 新規のホスト型 Supabase プロジェクトと Postiz のテストアカウントを使ったエンドツーエンドの検証は、公開版ではまだ記録されていません。スキーマは空の PostgreSQL 16 に適用できることを確認済みです。
-- ローカル PostgreSQL モード（PostgREST + 内蔵アカウント、`config/local-postgres.compose.yml`）は実験的な機能で、ワンコマンドのインストールはありません。
+- Docker でのクイックスタート（PostgreSQL + PostgREST + 内蔵アカウント）は、起動・サインイン・アップロードまでを CI で確認しています。試用向けの構成で、本番運用の実績はまだありません。
 - 画面の日本語と英語は機械翻訳を一度レビューしたもの、繁体字中国語はツールによる変換です。原文は簡体字中国語でコード内にあります。翻訳の改善方法は [docs/I18N.md](docs/I18N.md) を参照してください。
 - ドキュメントは日本語、コード内のコメントは中国語です。
 

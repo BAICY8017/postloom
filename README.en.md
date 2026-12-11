@@ -74,9 +74,9 @@ YouTube. Sizes, image counts, caption and hashtag limits are editable in the UI,
 
 ## Sample output
 
-<p align="center"><img src="docs/assets/samples.png" alt="Images rendered by Postloom in Japanese, English, Simplified and Traditional Chinese"></p>
+<p align="center"><img src="docs/assets/samples.jpg" alt="Images rendered by Postloom in Japanese, English, Simplified and Traditional Chinese"></p>
 
-These four images were rendered by Postloom's own pipeline with built-in layouts (the backgrounds are abstract placeholder gradients).
+These four images were rendered by Postloom's own pipeline with built-in layouts (background photos from Unsplash, see [credits](docs/assets/CREDITS.md)).
 All text is typeset by code, so line breaking and spacing hold up in every language. Sixteen layout styles are built in.
 
 ## Screens
@@ -144,7 +144,7 @@ See [Releases](https://github.com/furuwa-dev/postloom/releases) for the current 
 release has only just been generalised from the internal system, so please note:
 
 - The public release has not yet had a recorded end-to-end run against a fresh hosted Supabase project and a Postiz test account. The schema is verified by applying it to an empty PostgreSQL 16.
-- Local PostgreSQL mode (PostgREST + built-in accounts, `config/local-postgres.compose.yml`) is experimental and has no one-command install.
+- The Docker quick start (PostgreSQL + PostgREST + built-in accounts) is checked in CI up to start, sign-in and upload. It is meant for trying things out and has no production track record yet.
 - English and Japanese interface text is machine-translated with one review pass; Traditional Chinese is tool-converted. Source strings are Simplified Chinese; see [docs/I18N.md](docs/I18N.md) to improve a translation.
 - Documentation is written in Japanese; code comments are in Chinese.
 
