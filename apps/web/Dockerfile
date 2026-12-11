@@ -4,14 +4,14 @@
 # ============================================================
 
 # ---------- deps ----------
-FROM node:22-alpine AS deps
+FROM node:25-alpine AS deps
 WORKDIR /app
 RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json* ./
 RUN npm ci --prefer-offline --no-audit --no-fund
 
 # ---------- builder ----------
-FROM node:22-alpine AS builder
+FROM node:25-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -30,7 +30,7 @@ ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
 RUN npm run build && npm run typecheck && rm -rf .next/standalone/assets
 
 # ---------- runner ----------
-FROM node:22-alpine AS runner
+FROM node:25-alpine AS runner
 WORKDIR /app
 # poppler 用来把 PDF 拆成图；ffmpeg 负责图片轮播和真实素材短视频的剪辑、字幕压制。
 # 文字和品牌资产由程序叠加，不交给视频模型重画。
