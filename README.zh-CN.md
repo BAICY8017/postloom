@@ -43,7 +43,7 @@ Postloom 不是从空白设计出来的演示项目。它源自一套每天在�
 
 <p align="center"><img src="docs/assets/real-dashboard.jpg" width="760" alt="运营中的总看板（Special Travel）"><br><sub>运营中的总看板（内部版本的界面）</sub></p>
 
-<p align="center"><img src="docs/assets/real-posts.jpg" alt="通过 Postloom 发布的帖子"><br><sub>这个工作区实际发布的帖子示例（© Special Travel）</sub></p>
+<p align="center"><img src="docs/assets/real-posts.jpg" alt="通过 Postloom 发布的帖子"><br><sub>这个工作区实际发布的帖子示例（英文、繁体中文；左边三张由 Postloom 渲染。© Special Travel）</sub></p>
 
 很多设计直接来自日常运营里踩过的坑：
 

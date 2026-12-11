@@ -42,9 +42,7 @@ Postloom は、白紙から設計したデモではありません。本番環�
 
 数字は Postloom のダッシュボードが集計した「プラットフォーム上で実際に公開済み」の件数で、受付済みや配信待ちは含みません。
 
-<p align="center"><img src="docs/assets/real-dashboard.jpg" width="760" alt="運用中のダッシュボード（Special Travel）"><br><sub>運用中のダッシュボード（社内版の画面のため中国語表示）</sub></p>
-
-<p align="center"><img src="docs/assets/real-posts.jpg" alt="Postloom を通じて公開された投稿の例"><br><sub>このワークスペースから実際に公開された投稿の例（© Special Travel）</sub></p>
+<p align="center"><img src="docs/assets/real-posts.jpg" alt="Postloom を通じて公開された投稿の例"><br><sub>このワークスペースから実際に公開された投稿の例（英語・繁体字中国語。左の 3 枚は Postloom が描画、© Special Travel）</sub></p>
 
 設計の多くは、日々の運用で実際に直面した問題から来ています。
 

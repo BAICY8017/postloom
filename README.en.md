@@ -45,9 +45,7 @@ Figures from one of those workspaces, **Special Travel**, a bespoke Japan travel
 
 These are the dashboard's own counts of posts that are actually public on the platform; accepted or queued jobs are not included.
 
-<p align="center"><img src="docs/assets/real-dashboard.jpg" width="760" alt="Dashboard in production (Special Travel)"><br><sub>The dashboard in production (internal build, shown in Chinese)</sub></p>
-
-<p align="center"><img src="docs/assets/real-posts.jpg" alt="Posts published through Postloom"><br><sub>Posts actually published from this workspace (© Special Travel)</sub></p>
+<p align="center"><img src="docs/assets/real-posts.jpg" alt="Posts published through Postloom"><br><sub>Posts actually published from this workspace (English and Traditional Chinese; the three on the left were rendered by Postloom. © Special Travel)</sub></p>
 
 Much of the design comes straight from problems met in daily work:
 
