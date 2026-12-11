@@ -8,3 +8,5 @@
 | デスク | [Vadim Sherbakov](https://unsplash.com/photos/Hi9GSwWkCJk) |
 | 自転車と通り | [Sylwia Bartyzel](https://unsplash.com/photos/eDDQRAYKo7k) |
 | 窓辺の花 | [Dominik Martin](https://unsplash.com/photos/B6uUPYt7wz4) |
+
+`real-posts.jpg` と `real-dashboard.jpg` は Special Travel の許諾を得て掲載しています。写真と投稿内容の権利は Special Travel にあり、AGPL-3.0 の対象外です。

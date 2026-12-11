@@ -35,15 +35,19 @@ production every day, where the operations teams of several companies share one 
 each run accounts on multiple platforms in multiple languages. The public release strips the
 company-specific parts and keeps what is general.
 
-Figures from one of those workspaces (as of December 2026):
+Figures from one of those workspaces, **Special Travel**, a bespoke Japan travel planner (as of December 2026, shown with permission):
 
 | | |
 | --- | --- |
 | Pieces of content produced | **724** |
-| Posts actually public | **690** (Threads 140, Facebook 137, Instagram 134, X 105, YouTube 103, TikTok 59, Xiaohongshu 12) |
+| Posts actually public | **691** (Threads 140, Facebook 138, Instagram 134, X 105, YouTube 103, TikTok 59, Xiaohongshu 12) |
 | Platforms in operation | **7** |
 
 These are the dashboard's own counts of posts that are actually public on the platform; accepted or queued jobs are not included.
+
+<p align="center"><img src="docs/assets/real-dashboard.jpg" width="760" alt="Dashboard in production (Special Travel)"><br><sub>The dashboard in production (internal build, shown in Chinese)</sub></p>
+
+<p align="center"><img src="docs/assets/real-posts.jpg" alt="Posts published through Postloom"><br><sub>Posts actually published from this workspace (© Special Travel)</sub></p>
 
 Much of the design comes straight from problems met in daily work:
 

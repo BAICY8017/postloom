@@ -31,15 +31,19 @@ Postloom（织帖）是自托管的多平台社媒内容工作台：选题、制
 Postloom 不是从空白设计出来的演示项目。它源自一套每天在生产环境里使用的内部系统：
 多家公司的运营团队在同一套部署上，各自同时运营多个平台、多种语言的社媒账号。公开版把其中与具体公司有关的内容去掉，保留了通用的部分。
 
-其中一个工作区的实际数据（截至 2026 年 12 月）：
+其中一个工作区、做日本定制旅行的 **Special Travel** 的实际数据（截至 2026 年 12 月，经授权展示）：
 
 | | |
 | --- | --- |
 | 制作的内容 | **724 篇** |
-| 实际公开的帖子 | **690 条**（Threads 140、Facebook 137、Instagram 134、X 105、YouTube 103、TikTok 59、小红书 12） |
+| 实际公开的帖子 | **691 条**（Threads 140、Facebook 138、Instagram 134、X 105、YouTube 103、TikTok 59、小红书 12） |
 | 在运营的平台 | **7 个** |
 
 数字是 Postloom 总看板统计的「平台上实际公开」的条数，不含已接收或排队中的任务。
+
+<p align="center"><img src="docs/assets/real-dashboard.jpg" width="760" alt="运营中的总看板（Special Travel）"><br><sub>运营中的总看板（内部版本的界面）</sub></p>
+
+<p align="center"><img src="docs/assets/real-posts.jpg" alt="通过 Postloom 发布的帖子"><br><sub>这个工作区实际发布的帖子示例（© Special Travel）</sub></p>
 
 很多设计直接来自日常运营里踩过的坑：
 
