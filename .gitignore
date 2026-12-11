@@ -41,3 +41,6 @@ Thumbs.db
 
 # 本机 PostgreSQL 备份（scripts/backup-local-postgres.sh 的默认输出目录）
 backups/
+
+# クイックスタートで生成される秘密情報
+.env.quickstart
