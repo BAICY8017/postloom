@@ -35,6 +35,16 @@ production every day, where the operations teams of several companies share one 
 each run accounts on multiple platforms in multiple languages. The public release strips the
 company-specific parts and keeps what is general.
 
+Figures from one of those workspaces (as of December 2026):
+
+| | |
+| --- | --- |
+| Pieces of content produced | **724** |
+| Posts actually public | **690** (Threads 140, Facebook 137, Instagram 134, X 105, YouTube 103, TikTok 59, Xiaohongshu 12) |
+| Platforms in operation | **7** |
+
+These are the dashboard's own counts of posts that are actually public on the platform; accepted or queued jobs are not included.
+
 Much of the design comes straight from problems met in daily work:
 
 - **"Accepted" is not "public".** The UI counts "accepted by Postiz", "actually public on the platform" and "delivered to the TikTok inbox, waiting for the phone" separately, so a queued job never looks finished.
