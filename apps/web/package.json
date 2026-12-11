@@ -19,7 +19,7 @@
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.58.0",
     "bcryptjs": "^3.0.3",
-    "jszip": "^3.10.1",
+    "jszip": "^3.10.2",
     "next": "^15.5.28",
     "openai": "^7.3.0",
     "opencc-js": "1.4.2",
@@ -27,10 +27,10 @@
     "react": "19.1.9",
     "react-dom": "19.1.9",
     "satori": "^0.29.0",
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "overrides": {
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "postcss": "^8.5.23",
     "nanoid": "^3.3.18"
   },
