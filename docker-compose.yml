@@ -67,12 +67,17 @@ services:
   # ブラウザーとアプリの両方から同じ名前で届く必要がある（署名付き URL はホスト名ごと署名される）。
   # *.localhost はブラウザーが自動的にループバックへ解決し、コンテナ内ではネットワークエイリアスで解決する。
   storage:
-    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    image: versity/versitygw:v1.12.0
     restart: unless-stopped
-    command: [server, /data, --address, ':${STORAGE_PORT:-9000}']
     environment:
-      MINIO_ROOT_USER: ${STORAGE_ACCESS_KEY}
-      MINIO_ROOT_PASSWORD: ${STORAGE_SECRET_KEY}
+      VGW_BACKEND: posix
+      VGW_BACKEND_ARG: /data
+      VGW_PORT: ':${STORAGE_PORT:-9000}'
+      VGW_REGION: us-east-1
+      # ブラウザーから署名付き URL へ直接アップロードするため
+      VGW_CORS_ALLOW_ORIGIN: '*'
+      ROOT_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY}
+      ROOT_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY}
     ports:
       - '127.0.0.1:${STORAGE_PORT:-9000}:${STORAGE_PORT:-9000}'
     volumes:
@@ -81,20 +86,26 @@ services:
       default:
         aliases: [storage.localhost]
 
+  # バケットを作り、完成画像用のバケットだけ匿名で読めるようにする。
   storage-init:
-    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    image: amazon/aws-cli:2.22.35
     depends_on: [storage]
     environment:
-      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY}
-      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY}
-      STORAGE_PORT: ${STORAGE_PORT:-9000}
+      AWS_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://storage.localhost:${STORAGE_PORT:-9000}
     entrypoint:
       - /bin/sh
       - -c
       - |
-        until mc alias set local "http://storage.localhost:$$STORAGE_PORT" "$$STORAGE_ACCESS_KEY" "$$STORAGE_SECRET_KEY" >/dev/null 2>&1; do sleep 1; done
-        mc mb --ignore-existing local/assets-private local/assets-public
-        mc anonymous set download local/assets-public
+        set -e
+        until aws s3api list-buckets >/dev/null 2>&1; do sleep 1; done
+        for bucket in assets-private assets-public; do
+          aws s3api head-bucket --bucket "$$bucket" >/dev/null 2>&1 || aws s3api create-bucket --bucket "$$bucket" >/dev/null
+        done
+        aws s3api put-bucket-policy --bucket assets-public --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::assets-public/*"}]}'
+        echo "storage ready"
 
   app:
     build:
